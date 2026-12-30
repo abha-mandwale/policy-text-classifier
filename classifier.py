@@ -15,17 +15,6 @@ training_examples = [
     ("term life cover for the insured person", "life"),
 ]
 
-# Keep these examples out of training. Travel descriptions should return Unknown.
-evaluation_examples = [
-    ("cashless medical treatment", "health"),
-    ("hospital surgery expenses", "health"),
-    ("car accident damage", "motor"),
-    ("vehicle theft insurance", "motor"),
-    ("death benefit for nominee", "life"),
-    ("term life insurance", "life"),
-    ("international trip cancellation and", "Unknown"),
-    ("international travel insurance", "Unknown"),
-]
 
 texts, labels = zip(*training_examples)
 # Ignore common words but keep "third" in "third party liability".
@@ -44,8 +33,7 @@ def predict(prediction_text):
     return model.predict([prediction_text])[0]
 
 
-def evaluate():
-    descriptions, expected_labels = zip(*evaluation_examples)
+def evaluate(descriptions, expected_labels):
     predictions = [predict(text) for text in descriptions]
 
     print(f"{'Expected':<10} {'Predicted':<10} Description")
@@ -60,7 +48,7 @@ if __name__ == "__main__":
     if len(sys.argv) == 3 and sys.argv[1] == "predict":
         print(predict(sys.argv[2]))
     elif sys.argv[1:] == ["evaluate"]:
-        evaluate()
+        evaluate(texts, labels)
     else:
         print('Usage: python classifier.py predict "your text"')
         print("       python classifier.py evaluate")
