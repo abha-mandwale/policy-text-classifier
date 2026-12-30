@@ -37,7 +37,3 @@ for description, word_counts, prediction in zip(
         print(f"{description} -> Unknown")
     else:
         print(f"{description} -> {prediction}")
-
-
-    
-

@@ -1,33 +1,44 @@
 # Insurance Policy Text Classifier
 
-A small Python machine learning project inspired by BimaDesk. It classifies text descriptions into three insurance categories: health, motor, and life. The project uses 15 synthetic training examples and six separate synthetic evaluation examples.
+This Python practice project uses scikit-learn to classify a short insurance description as `health`, `motor`, or `life`. If the description contains no words from the learned vocabulary, the script prints `Unknown`.
 
-## Run on macOS
+## Set up on macOS
 
-Use Python 3.10 or newer and a compatible scikit-learn release. The project was developed with Python 3.13.
+From the project directory, run these commands with Python 3.10 or newer. The project was tested with Python 3.13.
 
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
-python classifier.py predict "cashless medical treatment in hospital"
-python classifier.py evaluate
 ```
 
-The first command that runs the script prints `health`. The evaluation command prints each expected and predicted label, followed by precision, recall, F1, and support. The model trains each time you run the script.
+In a new terminal session, run `source .venv/bin/activate` again from the project directory.
 
-## What we learn
+## Predict a policy type
 
-1. How text and labels form a supervised learning dataset.
-2. How a bag-of-words vectorizer converts text into a sparse count matrix.
-3. How Multinomial Naive Bayes learns class and word statistics.
-4. How a pipeline applies the same feature mapping at training and prediction time.
-5. How to evaluate predictions on examples held out from training.
+```bash
+python classifier.py predict "cashless medical treatment in hospital"
+```
 
-Read the [learning guide](LEARNING.md) for the code walkthrough and the [interview questions](INTERVIEW_QUESTIONS.md) for practice.
+This prints `health`. Keep the quotes around a multiword description so the shell passes it as one argument. [classifier.py](classifier.py) supports one command, `predict`, and takes one description per run.
 
-## Scope
+| Try this command | Expected output |
+| --- | --- |
+| `python classifier.py predict "third party liability"` | `motor` |
+| `python classifier.py predict "death benefit for nominee"` | `life` |
+| `python classifier.py predict "international trip cancellation and"` | `Unknown` |
 
-The demo illustrates text classification with hand-written examples. Its evaluation scores describe only those six examples. The classifier expects text and supports three known categories. The CLI rejects descriptions with zero recognized tokens. Descriptions with some recognized tokens can still be ambiguous or outside those categories.
+## How it works
 
-A BimaDesk integration would receive extracted text from the PDF processing workflow, suggest a policy type, and let staff confirm it. Use de-identified, representative documents and hold out entire documents when evaluating that integration.
+Each run trains a new model on six hand-written examples, two per category. `CountVectorizer` converts text into word counts and skips the common words `and`, `for`, and `the`. `MultinomialNB` learns how often each word appears in each category.
+
+For the travel example above, the vectorizer filters out `and` and has never seen the other three words. The script prints `Unknown` before calling the classifier.
+
+**A recognized word can still lead to a wrong prediction.** For example, `international travel insurance` currently returns `life` because only `insurance` matches the vocabulary. The script has no confidence threshold or travel category.
+
+## Explore the project
+
+- Follow one prediction through the code in the [learning guide](LEARNING.md).
+- Practice explaining the model with the [interview questions](INTERVIEW_QUESTIONS.md).
+
+This demo has no built-in evaluation command. Before using it in BimaDesk, test it on representative, de-identified policies kept separate from training. Staff could review each suggested policy type before saving it.
