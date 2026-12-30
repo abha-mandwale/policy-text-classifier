@@ -32,9 +32,9 @@ No. If `word_counts.nnz == 0`, the script prints `Unknown` and skips prediction.
 
 Yes. For `international travel insurance`, only `insurance` is recognized. That single match passes the check and the model predicts `life`. I would test more out-of-scope descriptions before deciding whether a confidence threshold would help.
 
-## 9. How would you evaluate the classifier without data leakage?
+## 9. How does the evaluate command avoid data leakage?
 
-The current script only supports `predict`. For evaluation, I would set aside labeled policies before fitting the pipeline, keeping all text from each policy in the same split. I would learn the vocabulary and train the model using only the training split, then compare predictions with the held-out labels. I would also check how often unrelated descriptions receive `Unknown`.
+`python classifier.py evaluate` fits the vocabulary and classifier on the six training descriptions only. It calls the same `predict()` function on eight separate examples and uses `classification_report()` to compare the results with the expected labels. With real policies, I would also keep all text from each policy in the same split.
 
 ## 10. What is the difference between precision and recall?
 

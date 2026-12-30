@@ -20,13 +20,23 @@ In a new terminal session, run `source .venv/bin/activate` again from the projec
 python classifier.py predict "cashless medical treatment in hospital"
 ```
 
-This prints `health`. Keep the quotes around a multiword description so the shell passes it as one argument. [classifier.py](classifier.py) supports one command, `predict`, and takes one description per run.
+This prints `health`. Keep the quotes around a multiword description so the shell passes it as one argument. The `predict` command takes one description per run.
 
 | Try this command | Expected output |
 | --- | --- |
 | `python classifier.py predict "third party liability"` | `motor` |
 | `python classifier.py predict "death benefit for nominee"` | `life` |
 | `python classifier.py predict "international trip cancellation and"` | `Unknown` |
+
+## Evaluate the classifier
+
+```bash
+python classifier.py evaluate
+```
+
+[classifier.py](classifier.py) compares expected and predicted labels for eight hand-written examples kept separate from training. Six cover the three policy types and two check whether travel descriptions return `Unknown`. The report shows accuracy, precision, recall, F1-score and support (the number of examples per expected label).
+
+The current model gets 7 of 8 right. The report rounds the accuracy of 87.5% to `0.88`. This small exercise shows how the classifier behaves on these examples alone.
 
 ## How it works
 
@@ -41,4 +51,4 @@ For the travel example above, the vectorizer filters out `and` and has never see
 - Follow one prediction through the code in the [learning guide](LEARNING.md).
 - Practice explaining the model with the [interview questions](INTERVIEW_QUESTIONS.md).
 
-This demo has no built-in evaluation command. Before using it in BimaDesk, test it on representative, de-identified policies kept separate from training. Staff could review each suggested policy type before saving it.
+Before using this demo in BimaDesk, test it on representative, de-identified policies kept separate from training. Staff could review each suggested policy type before saving it.
